@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FallSafe</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="./img/logo-fallsafe-square.png"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --pastel-red-dark: #e85d75;
+        --pastel-red: #ff8fa3;
+        --pastel-red-light: #ffb3c1;
+        --pastel-red-lighter: #ffc9d4;
+        --pastel-red-lightest: #ffe0e8;
+        --cream: #fffbf7;
+        --white: #ffffff;
+        --dark: #2d2d2d;
+        --gray: #6b7280;
+        --light-gray: #f5f5f5;
+      }
+
+      body {
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        background: var(--cream);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Hero Carousel */
+      .hero-carousel {
+        position: relative;
+        height: 80vh;
+        min-height: 500px;
+        overflow: hidden;
+        background: linear-gradient(
+          135deg,
+          var(--pastel-red-dark) 0%,
+          var(--pastel-red) 100%
+        );
+      }
+
+      .carousel-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-size: cover;
+        background-position: top center !important;
+      }
+
+      .carousel-slide.active {
+        opacity: 1;
+      }
+
+      .carousel-slide::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+      }
+
+      .slide-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: white;
+        padding: 40px;
+        max-width: 900px;
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .slide-content h1 {
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-weight: 700;
+        margin-bottom: 20px;
+        line-height: 1.2;
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      }
+
+      .slide-content p {
+        font-size: clamp(1rem, 2vw, 1.5rem);
+        opacity: 0.95;
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      }
+
+      .carousel-controls {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 20px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.3);
+        z-index: 4;
+      }
+
+      .carousel-arrow {
+        width: 44px;
+        height: 44px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .carousel-arrow:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+      }
+
+      .carousel-arrow svg {
+        width: 22px;
+        height: 22px;
+        stroke: white;
+        stroke-width: 2;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .carousel-dots-hero {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .dot-hero {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .dot-hero.active {
+        width: 28px;
+        border-radius: 6px;
+        background: white;
+      }
+
+      /* Section Styling */
+      section {
+        padding: 100px 20px;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-header h2 {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 800;
+        color: var(--pastel-red-dark);
+        margin-bottom: 16px;
+        letter-spacing: -1px;
+      }
+
+      .section-header p {
+        font-size: 1.2rem;
+        color: var(--gray);
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      /* Logos Section */
+      .logos-section {
+        background: var(--white);
+        padding: 80px 20px;
+      }
+
+      .logos-section h2 {
+        text-align: center;
+        font-size: 1.2rem;
+        color: var(--gray);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 40px;
+        font-weight: 600;
+      }
+
+      .logo-grid {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 60px;
+        flex-wrap: wrap;
+        margin-bottom: 60px;
+      }
+
+      .logo-item img {
+        opacity: 0.8;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+
+      .logo-item img:hover {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+
+      .mindease-logo-placeholder {
+        width: 280px;
+      }
+      .np-logo-placeholder {
+        width: 260px;
+      }
+      .minds-logo-placeholder {
+        width: 230px;
+      }
+      .dell-logo-placeholder {
+        width: 160px;
+      }
+
+      .partners-divider {
+        text-align: center;
+        margin: 40px 0;
+        color: var(--pastel-red);
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+
+      /* What is FallSafe */
+      .fallsafe-intro {
+        background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+      }
+
+      .intro-content {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .intro-carousel-wrapper {
+        position: relative;
+        max-width: 600px;
+        height: 400px;
+        margin: 0 auto 50px;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(232, 93, 117, 0.2);
+      }
+
+      .intro-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.8s ease;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .intro-slide.active {
+        opacity: 1;
+      }
+
+      .carousel-nav {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 12px;
+        z-index: 2;
+      }
+
+      .nav-arrow {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .nav-arrow:hover {
+        background: white;
+        transform: scale(1.1);
+      }
+
+      .nav-arrow svg {
+        width: 20px;
+        height: 20px;
+        stroke: var(--pastel-red-dark);
+        stroke-width: 2;
+        fill: none;
+      }
+
+      .nav-dots {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .nav-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .nav-dot.active {
+        width: 24px;
+        border-radius: 4px;
+        background: white;
+      }
+
+      .intro-text {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .intro-text p {
+        font-size: 1.15rem;
+        line-height: 1.8;
+        color: var(--dark);
+        margin-bottom: 24px;
+      }
+
+      .intro-text strong {
+        color: var(--pastel-red-dark);
+        font-weight: 700;
+      }
+
+      /* Vision Quote */
+      .vision-section {
+        background: linear-gradient(
+          135deg,
+          var(--pastel-red-dark) 0%,
+          var(--pastel-red-light) 100%
+        );
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .vision-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url('data:image/svg+xml,<svg width="80" height="80" xmlns="http://www.w3.org/2000/svg"><path d="M0 80 L80 0" stroke="%23ffffff" stroke-width="0.5" opacity="0.1"/></svg>');
+      }
+
+      .vision-content {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 60px;
+        max-width: 1000px;
+        margin: 0 auto;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .vision-image {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 8px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      .vision-text {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .vision-quote {
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 24px;
+        font-style: italic;
+      }
+
+      .vision-author {
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+
+      /* Journey Timeline */
+      .journey-section {
+        background: var(--white);
+      }
+
+      .timeline {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        margin-bottom: 100px;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease;
+      }
+
+      .timeline-item.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .timeline-item:nth-child(even) {
+        direction: rtl;
+      }
+
+      .timeline-item:nth-child(even) > * {
+        direction: ltr;
+      }
+
+      .timeline-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .timeline-content h3 {
+        font-size: 2rem;
+        color: var(--pastel-red-dark);
+        margin-bottom: 16px;
+        font-weight: 800;
+      }
+
+      .timeline-content p {
+        font-size: 1.05rem;
+        color: var(--dark);
+        line-height: 1.8;
+        margin-bottom: 16px;
+      }
+
+      .timeline-content ul {
+        margin-left: 24px;
+        margin-top: 12px;
+      }
+
+      .timeline-content li {
+        font-size: 1rem;
+        color: var(--gray);
+        margin-bottom: 8px;
+      }
+
+      .timeline-image {
+        width: 100%;
+        height: 350px;
+        border-radius: 24px;
+        object-fit: cover;
+        box-shadow: 0 12px 40px rgba(232, 93, 117, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        object-position: top;
+      }
+
+      .timeline-image:hover {
+        transform: scale(1.02);
+        box-shadow: 0 16px 50px rgba(232, 93, 117, 0.3);
+      }
+
+      .achievement-badge {
+        display: inline-block;
+        background: linear-gradient(
+          135deg,
+          var(--pastel-red) 0%,
+          var(--pastel-red-dark) 100%
+        );
+        color: white;
+        padding: 10px 24px;
+        border-radius: 30px;
+        font-weight: 700;
+        margin-top: 16px;
+        font-size: 0.95rem;
+        box-shadow: 0 4px 12px rgba(232, 93, 117, 0.3);
+      }
+
+      .media-link-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 28px;
+        background: var(--white);
+        color: var(--pastel-red-dark);
+        text-decoration: none;
+        border-radius: 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: 2px solid var(--pastel-red-dark);
+      }
+
+      .media-link-btn:hover {
+        background: var(--pastel-red-dark);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(232, 93, 117, 0.3);
+      }
+
+      /* Team Section */
+      .team-section {
+        background: linear-gradient(
+          180deg,
+          var(--white) 0%,
+          var(--pastel-red-lightest) 100%
+        );
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 50px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .team-card {
+        text-align: center;
+      }
+
+      .team-photo-wrapper {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        margin: 0 auto 24px;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+        display: block;
+      }
+
+      .team-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: filter 0.3s ease;
+      }
+
+      .linkedin-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 179, 193, 0.95);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .team-photo-wrapper:hover .linkedin-overlay {
+        opacity: 1;
+      }
+
+      .team-photo-wrapper:hover .team-photo {
+        filter: brightness(0.8);
+      }
+
+      .linkedin-icon {
+        width: 64px;
+        height: 64px;
+      }
+
+      .team-card h3 {
+        font-size: 1.4rem;
+        color: var(--pastel-red-dark);
+        margin-bottom: 8px;
+        font-weight: 700;
+      }
+
+      .team-card strong {
+        display: block;
+        color: var(--dark);
+        font-size: 1rem;
+        margin-bottom: 4px;
+      }
+
+      .team-card p {
+        font-size: 0.95rem;
+        color: var(--gray);
+      }
+
+      /* Acknowledgements */
+      .acknowledgements {
+        background: linear-gradient(
+          135deg,
+          var(--pastel-red-dark) 0%,
+          var(--pastel-red) 100%
+        );
+        color: white;
+        text-align: center;
+      }
+
+      .acknowledgements h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 40px;
+        font-weight: 800;
+      }
+
+      .acknowledgements p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto 24px;
+        line-height: 1.8;
+        opacity: 0.95;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero-carousel {
+          height: 70vh;
+        }
+
+        .slide-content {
+          padding: 20px;
+        }
+
+        .slide-content h1 {
+          font-size: 2rem;
+          line-height: 1.25;
+        }
+
+        .slide-content p {
+          font-size: 1.1rem;
+          margin-top: 10px;
+        }
+
+        .carousel-controls {
+          padding: 8px 14px;
+          gap: 12px;
+        }
+
+        .carousel-arrow {
+          width: 36px;
+          height: 36px;
+        }
+
+        .carousel-arrow svg {
+          width: 18px;
+          height: 18px;
+        }
+
+        .timeline-item {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+
+        .timeline-item:nth-child(even) {
+          direction: ltr;
+        }
+
+        .vision-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .intro-carousel-wrapper {
+          height: 300px;
+        }
+
+        .team-photo-wrapper {
+          width: 160px;
+          height: 160px;
+        }
+      }
+
+      /* Mobile: Header → Image → Text */
+      @media (max-width: 767px) {
+        .timeline-item {
+          display: grid;
+          grid-template-columns: 1fr;
+          grid-template-areas:
+            "title"
+            "image"
+            "content";
+        }
+
+        .timeline-content h3 {
+          grid-area: title;
+        }
+
+        .timeline-image {
+          grid-area: image;
+          margin: 16px 0 20px;
+        }
+
+        .timeline-content {
+          grid-area: content;
+        }
+      }
+
+      /* Horizontal dividers */
+      @media (min-width: 768px) {
+        .impact-card:nth-child(n + 3)::before {
+          content: "";
+          position: absolute;
+          top: -20px;
+          left: 10%;
+          width: 80%;
+          height: 1px;
+          background: #e5e7eb;
+        }
+      }
+
+      /* Divider built into each Journey section */
+      .timeline-item {
+        padding-bottom: 60px; /* space before the line */
+        margin-bottom: 60px; /* space after the line */
+
+        background-image: linear-gradient(
+          to right,
+          transparent,
+          rgba(0, 0, 0, 0.12),
+          transparent
+        );
+        background-repeat: no-repeat;
+        background-position: bottom center;
+        background-size: 80% 1px; /* length + thickness */
+      }
+
+      /* No divider on the last item */
+      .timeline-item:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        background-image: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero Carousel -->
+    <section class="hero-carousel">
+      <!-- Slide 1: MindEase -->
+      <div
+        class="carousel-slide active"
+        style="background: url('./img/hero-mindease.png') center/cover"
+      >
+        <div class="slide-content">
+          <h1>MindEase</h1>
+          <p>
+            Supporting caregivers of persons with intellectual disabilities
+            through accessible mental wellness and emotional support
+          </p>
+        </div>
+      </div>
+
+      <!-- Slide 2: Dell Innovate Fest -->
+      <div
+        class="carousel-slide"
+        style="background: url('./img/hero-dell.jpeg') center/cover"
+      >
+        <div class="slide-content">
+          <h1>1st Place – Dell Innovate Fest 2025</h1>
+          <p>
+            Top innovation at a national hackathon in collaboration with Dell
+            Technologies and Ngee Ann Polytechnic
+          </p>
+        </div>
+      </div>
+
+      <!-- Slide 3: The Straits Times -->
+      <div
+        class="carousel-slide"
+        style="background: url('./img/hero-st.png') center/cover"
+      >
+        <div class="slide-content">
+          <h1>Featured in The Straits Times</h1>
+          <p>Showcasing student innovation and real-world community impact</p>
+        </div>
+      </div>
+
+      <div class="carousel-controls">
+        <div class="carousel-arrow left" onclick="prevHeroSlide()">
+          <svg viewBox="0 0 24 24">
+            <polyline points="14,6 8,12 14,18" />
+          </svg>
+        </div>
+
+        <div class="carousel-dots-hero">
+          <div class="dot-hero active" data-slide="0"></div>
+          <div class="dot-hero" data-slide="1"></div>
+          <div class="dot-hero" data-slide="2"></div>
+        </div>
+
+        <div class="carousel-arrow right" onclick="nextHeroSlide()">
+          <svg viewBox="0 0 24 24">
+            <polyline points="10,6 16,12 10,18" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logos Section -->
+    <section class="logos-section">
+      <div class="container">
+        <h2>Created By</h2>
+        <div class="logo-grid">
+          <div class="logo-item">
+            <img
+              src="./img/logo-mindease.png"
+              alt="MindEase Logo"
+              class="mindease-logo-placeholder"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="./img/logo-np.png"
+              alt="Ngee Ann Polytechnic Logo"
+              class="np-logo-placeholder"
+            />
+          </div>
+        </div>
+
+        <div class="partners-divider">Supported By</div>
+
+        <div class="logo-grid">
+          <div class="logo-item">
+            <img
+              src="./img/logo-minds.png"
+              alt="Minds Logo"
+              class="minds-logo-placeholder"
+            />
+          </div>
+          <div class="logo-item">
+            <img
+              src="./img/logo-dell.png"
+              alt="Dell Technologies Logo"
+              class="dell-logo-placeholder"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What is MindEase -->
+    <section class="fallsafe-intro">
+      <div class="container">
+        <div class="section-header">
+          <h2>What is MindEase?</h2>
+        </div>
+
+        <div class="intro-content">
+          <div class="intro-carousel-wrapper">
+            <div
+              class="intro-slide active"
+              style="background-image: url('./img/mindease-1.JPG')"
+            ></div>
+            <div
+              class="intro-slide"
+              style="background-image: url('./img/mindease-2.PNG')"
+            ></div>
+            <div
+              class="intro-slide"
+              style="background-image: url('./img/mindease-3.JPG')"
+            ></div>
+            <div
+              class="intro-slide"
+              style="background-image: url('./img/mindease-4.JPG')"
+            ></div>
+
+            <div class="carousel-nav">
+              <div class="nav-arrow" onclick="prevIntroSlide()">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </div>
+              <div class="nav-dots">
+                <span class="nav-dot active"></span>
+                <span class="nav-dot"></span>
+                <span class="nav-dot"></span>
+                <span class="nav-dot"></span>
+              </div>
+              <div class="nav-arrow" onclick="nextIntroSlide()">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="intro-text">
+            <p>
+              <strong>MindEase</strong> is a cloud-native, AI- and IoT-powered
+              solution that supports caregiver mental well-being while
+              empowering Persons with Intellectual Disabilities (PWIDs) to live
+              more independently through a digital companion.
+            </p>
+
+            <p>
+              Built through close collaboration with caregivers and PWIDs,
+              MindEase won
+              <strong>1st Place at Dell Innovate Fest 2025</strong> for its
+              human-centred design and real-world impact.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision Quote -->
+    <section class="vision-section">
+      <div class="container">
+        <div class="vision-content">
+          <img
+            src="./img/jeffrey.jpg"
+            alt="Jeffrey - Team Lead"
+            class="vision-image"
+          />
+          <div class="vision-text">
+            <div class="vision-quote">
+              "Caregivers shared with us that they are constantly worried about
+              their child. We hope MindEase can offer reassurance, space to
+              breathe, and the peace of mind they deserve."
+            </div>
+            <div class="vision-author">- Jeffrey Lee (Team Lead)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey Timeline -->
+    <section class="journey-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>The MindEase Journey</h2>
+          <p>
+            Built through listening, co-creation, and real-world testing with
+            caregivers and Persons with Intellectual Disabilities (PWIDs).
+          </p>
+        </div>
+
+        <div class="timeline">
+          <!-- 1. Caregiver Conversations -->
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3>Understanding Caregivers’ Pain Points</h3>
+              <p>
+                We began with simple conversations. No laptops, no
+                presentations. Just listening to caregivers share their daily
+                routines, stresses, and challenges.
+              </p>
+              <p>
+                Through these sessions, we realised the core issue was not a
+                lack of support, but a lack of personal time and mental space
+                for caregivers.
+              </p>
+            </div>
+            <img
+              src="./img/journey-1.JPG"
+              alt="Caregiver Conversations"
+              class="timeline-image"
+            />
+          </div>
+
+          <!-- 2. PWID Interaction -->
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3>Engaging with PWIDs</h3>
+              <p>
+                We spent time interacting directly with PWIDs to understand
+                their behaviours, comfort levels, and emotional needs.
+              </p>
+              <p>
+                These interactions shaped how MindEase communicates, supports
+                emotional regulation, and encourages independence safely.
+              </p>
+            </div>
+            <img
+              src="./img/journey-2.JPG"
+              alt="Interaction with PWIDs"
+              class="timeline-image"
+            />
+          </div>
+
+          <!-- 3. Figma Prototype -->
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3>Co-Creating the Solution</h3>
+              <p>
+                We translated insights into a Figma prototype and returned to
+                caregivers for feedback.
+              </p>
+              <p>
+                Their input helped us validate assumptions, refine features, and
+                ensure the solution genuinely addressed real caregiving
+                challenges.
+              </p>
+            </div>
+            <img
+              src="./img/journey-3.JPG"
+              alt="Figma Prototype"
+              class="timeline-image"
+            />
+          </div>
+
+          <!-- 4. Build Prototype -->
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3>Building the Prototype</h3>
+              <p>
+                MindEase was built end-to-end, combining custom hardware and
+                cloud-native software.
+              </p>
+              <ul>
+                <li>Dell Cloud Technologies for scalable deployment</li>
+                <li>NVIDIA Inference Microservices (NIM)</li>
+                <li>Azure cloud services</li>
+                <li>Raspberry Pi with hand-soldered sensors and displays</li>
+              </ul>
+            </div>
+            <img
+              src="./img/journey-4.JPG"
+              alt="MindEase Prototype"
+              class="timeline-image"
+            />
+          </div>
+
+          <!-- 5. Usability Testing -->
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3>Usability Testing with Caregivers</h3>
+              <p>
+                Caregivers tested the working prototype in real scenarios,
+                providing honest feedback on usability and impact.
+              </p>
+              <p>
+                Across physical and online testing with over 35 caregivers,
+                <strong>87.5%</strong> shared that MindEase would ease
+                caregiving stress and reduce their daily workload.
+              </p>
+            </div>
+            <img
+              src="./img/journey-5.JPG"
+              alt="Usability Testing"
+              class="timeline-image"
+            />
+          </div>
+
+          <!-- 6. Dell Innovate Fest -->
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3>Dell Innovate Fest 2025</h3>
+              <p>
+                MindEase emerged <strong>1st Place</strong> among teams from all
+                five polytechnics in Singapore at Dell Innovate Fest 2025.
+              </p>
+              <p>
+                The project was recognised by Education Minister
+                <strong>Desmond Lee</strong>, Senior Parliamentary Secretary
+                <strong>Eric Chua</strong>, and leaders from major technology
+                companies including Microsoft, NVIDIA, and Dell Technologies.
+              </p>
+              <span class="achievement-badge">1st Place Overall</span>
+            </div>
+            <img
+              src="./img/journey-6.jpeg"
+              alt="Dell Innovate Fest 2025"
+              class="timeline-image"
+            />
+          </div>
+
+          <!-- 7. The Straits Times Feature -->
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3>The Straits Times Feature</h3>
+              <p>
+                MindEase was featured by <strong>The Straits Times</strong> for
+                addressing caregiver stress and helping PWIDs through its
+                digital companion <strong>Fuku</strong>, appearing on devices
+                such as smartwatches to guide users, support emotional
+                regulation, and connect caregivers in emergencies.
+              </p>
+              <p>
+                The coverage highlighted its societal impact and the value of
+                human-centred technology in community support.
+              </p>
+              <a
+                href="https://www.straitstimes.com/tech/going-out-of-this-world-to-tackle-mental-health-issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="media-link-btn"
+              >
+                Read The Straits Times Feature →
+              </a>
+            </div>
+            <img
+              src="./img/hero-st.png"
+              alt="Straits Times Feature"
+              class="timeline-image"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>MindEase Team</h2>
+          <p>Tap a profile to view LinkedIn.</p>
+        </div>
+
+        <div class="team-grid">
+          <!-- Jeffrey -->
+          <div class="team-card">
+            <a
+              href="https://www.linkedin.com/in/jeffrey-lee-8a9461236/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="team-photo-wrapper"
+            >
+              <img
+                src="./img/jeffrey2.jpg"
+                alt="Jeffrey Lee"
+                class="team-photo"
+              />
+              <div class="linkedin-overlay">
+                <img
+                  src="./img/team-linkedin.png"
+                  alt="LinkedIn"
+                  class="linkedin-icon"
+                />
+              </div>
+            </a>
+            <h3>Jeffrey Lee</h3>
+            <strong>Team Lead</strong>
+            <p>Diploma in Information Technology</p>
+          </div>
+
+          <!-- Ethan -->
+          <div class="team-card">
+            <a
+              href="https://www.linkedin.com/in/ethan-chew/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="team-photo-wrapper"
+            >
+              <img
+                src="./img/team-ethan.jpg"
+                alt="Ethan Chew"
+                class="team-photo"
+              />
+              <div class="linkedin-overlay">
+                <img
+                  src="./img/team-linkedin.png"
+                  alt="LinkedIn"
+                  class="linkedin-icon"
+                />
+              </div>
+            </a>
+            <h3>Ethan Chew</h3>
+            <strong>Assistant Team Lead</strong>
+            <p>Diploma in Information Technology</p>
+          </div>
+
+          <!-- Enjia -->
+          <div class="team-card">
+            <a
+              href="https://www.linkedin.com/in/wuenjia/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="team-photo-wrapper"
+            >
+              <img
+                src="./img/team-enjia.jpg"
+                alt="Wu Enjia"
+                class="team-photo"
+              />
+              <div class="linkedin-overlay">
+                <img
+                  src="./img/team-linkedin.png"
+                  alt="LinkedIn"
+                  class="linkedin-icon"
+                />
+              </div>
+            </a>
+            <h3>Wu Enjia</h3>
+            <p>Diploma in Information Technology</p>
+          </div>
+
+          <!-- Ian -->
+          <div class="team-card">
+            <a
+              href="https://www.linkedin.com/in/lim-wq-ian/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="team-photo-wrapper"
+            >
+              <img src="./img/team-ian.jpg" alt="Ian Lim" class="team-photo" />
+              <div class="linkedin-overlay">
+                <img
+                  src="./img/team-linkedin.png"
+                  alt="LinkedIn"
+                  class="linkedin-icon"
+                />
+              </div>
+            </a>
+            <h3>Ian Lim</h3>
+            <p>Diploma in Information Technology</p>
+          </div>
+
+          <!-- Amos -->
+          <div class="team-card">
+            <a
+              href="https://www.linkedin.com/in/amosgoh1/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="team-photo-wrapper"
+            >
+              <img
+                src="./img/team-amos.jpg"
+                alt="Amos Goh"
+                class="team-photo"
+              />
+              <div class="linkedin-overlay">
+                <img
+                  src="./img/team-linkedin.png"
+                  alt="LinkedIn"
+                  class="linkedin-icon"
+                />
+              </div>
+            </a>
+            <h3>Amos Goh</h3>
+            <p>Diploma in Cybersecurity &amp; Digital Forensics</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Acknowledgements -->
+    <section class="acknowledgements">
+      <div class="container">
+        <h2>Acknowledgements</h2>
+        <p>
+          Supported by dedicated lecturers from Ngee Ann Polytechnic who
+          fostered an environment of applied learning and innovation.
+        </p>
+        <p>
+          Collaborated with industry and community partners who believed in the
+          potential of student-led initiatives.
+        </p>
+        <p>
+          Built on a foundation of mentorship, collaboration, and the belief
+          that education should create real-world impact.
+        </p>
+      </div>
+    </section>
+
+    <script>
+      // Hero Carousel
+      const heroSlides = document.querySelectorAll(".carousel-slide");
+      const heroDots = document.querySelectorAll(".dot-hero");
+      let heroIndex = 0;
+      let heroTimer = null;
+      const HERO_INTERVAL = 5000;
+
+      function showHeroSlide(n) {
+        heroSlides[heroIndex].classList.remove("active");
+        heroDots[heroIndex].classList.remove("active");
+
+        heroIndex = (n + heroSlides.length) % heroSlides.length;
+
+        heroSlides[heroIndex].classList.add("active");
+        heroDots[heroIndex].classList.add("active");
+      }
+
+      function resetHeroTimer() {
+        clearInterval(heroTimer);
+        heroTimer = setInterval(nextHeroSlide, HERO_INTERVAL);
+      }
+
+      function nextHeroSlide() {
+        showHeroSlide(heroIndex + 1);
+        resetHeroTimer();
+      }
+
+      function prevHeroSlide() {
+        showHeroSlide(heroIndex - 1);
+        resetHeroTimer();
+      }
+
+      // Start autoplay
+      heroTimer = setInterval(nextHeroSlide, HERO_INTERVAL);
+
+      // Dot navigation
+      heroDots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+          showHeroSlide(index);
+          resetHeroTimer();
+        });
+      });
+
+      // Intro Carousel
+      const introSlides = document.querySelectorAll(".intro-slide");
+      const introDots = document.querySelectorAll(".nav-dot");
+      let introIndex = 0;
+
+      function showIntroSlide(n) {
+        introSlides[introIndex].classList.remove("active");
+        introDots[introIndex].classList.remove("active");
+        introIndex = (n + introSlides.length) % introSlides.length;
+        introSlides[introIndex].classList.add("active");
+        introDots[introIndex].classList.add("active");
+      }
+
+      function nextIntroSlide() {
+        showIntroSlide(introIndex + 1);
+      }
+
+      function prevIntroSlide() {
+        showIntroSlide(introIndex - 1);
+      }
+
+      setInterval(nextIntroSlide, 5000);
+
+      // Timeline Scroll Animation
+      const observerOptions = {
+        threshold: 0.2,
+        rootMargin: "0px 0px -100px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".timeline-item").forEach((item) => {
+        observer.observe(item);
+      });
+    </script>
+  </body>
+</html>
